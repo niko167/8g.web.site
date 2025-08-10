@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas 8G - Maria Mediatrix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABEL & RESET ===== */
+        :root {
+            --primary-color: #4da6ff;
+            --secondary-color: #e6f2ff;
+            --accent-color: #007bff;
+            --gold-color: #007bff;
+            --text-color: #333;
+            --light-text: #666;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border-radius: 20px;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --nav-height: 80px;
+            --section-spacing: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e6f2ff, #cce6ff, #b3d9ff);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding-top: calc(var(--nav-height) + 20px);
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255,255,255,0.3) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: -100px;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: top 0.5s ease, background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+        }
+
+        .navbar.scrolled-solid {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo-nav:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-nav img {
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+        }
+
+        .logo-nav h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 12px 22px;
+            margin: 0 5px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+            background: rgba(77, 166, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 60%;
+        }
+
+        .nav-links a.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-links a.active::after {
+            display: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            cursor: pointer;
+            margin-left: 20px;
+            transition: transform 0.3s;
+        }
+
+        .mobile-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ===== SECTION STYLING ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section {
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: var(--section-spacing);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--gold-color), var(--primary-color));
+        }
+
+        .section-title {
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--gold-color), var(--primary-color));
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            color: var(--gold-color);
+            background: rgba(212, 175, 55, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .header-section {
+            text-align: center;
+            padding: 50px 0;
+            margin-bottom: var(--section-spacing);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo-border {
+            width: 180px;
+            height: 180px;
+            border: 3px solid var(--gold-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #f9f9f9, #e6f2ff);
+        }
+
+        .logo-border::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .logo {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-color), #007bff);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            overflow: hidden;
+            border: 4px solid white;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-title {
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .header-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, var(--gold-color), var(--primary-color));
+            border-radius: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            margin: 30px 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .wali-kelas {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 12px 35px;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s;
+        }
+
+        .wali-kelas:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== STUDENTS SECTION ===== */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 18px;
+        }
+
+        .student {
+            background: var(--glass-bg);
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .student:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.3);
+        }
+
+        .student::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gold-color);
+        }
+
+        /* ===== OFFICERS SECTION ===== */
+        .officers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .officer {
+            background: linear-gradient(135deg, var(--glass-bg), rgba(255, 255, 255, 0.7));
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .officer:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .officer h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .officer h3 i {
+            margin-right: 10px;
+            color: var(--gold-color);
+            font-size: 1.3rem;
+        }
+
+        .officer p {
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            padding: 10px 18px;
+            background: rgba(77, 166, 255, 0.1);
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .officer:hover p {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* ===== SCHEDULE SECTION ===== */
+        .schedules-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .schedule-img {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            height: 280px;
+            flex-shrink: 0;
+        }
+
+        .schedule-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .schedule-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .schedule-info {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            flex-grow: 1;
+        }
+
+        .schedule-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.15rem;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .schedule-info i {
+            color: var(--gold-color);
+            margin-right: 15px;
+            width: 25px;
+            font-size: 1.2rem;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 250px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 25px;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .gallery-overlay p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--light-text);
+            font-size: 1.1rem;
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 1rem;
+        }
+
+        /* ===== ANIMATIONS & EFFECTS ===== */
+        .premium-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(45deg, var(--gold-color), #c9a227);
+            color: white;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            z-index: 10;
+            transform: rotate(15deg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(15deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.05); }
+            100% { transform: rotate(15deg) scale(1); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--glass-bg);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-links a {
+                margin: 10px 0;
+                text-align: center;
+                padding: 15px;
+            }
+            
+            .mobile-toggle {
+                display: block;
+                margin-left: auto;
+            }
+            
+            .header-title {
+                font-size: 3rem;
+            }
+            
+            .schedules-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 30px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .wali-kelas {
+                font-size: 1.4rem;
+            }
+            
+            .officers {
+                grid-template-columns: 1fr;
+            }
+            
+            .students-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 15px;
+                padding-top: calc(var(--nav-height) + 15px);
+            }
+            
+            .header-section {
+                padding: 30px 0;
+            }
+            
+            .header-title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .wali-kelas {
+                font-size: 1.2rem;
+                padding: 10px 25px;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo-nav">
+            <img src="https://g.top4top.io/p_3508wz1eo1.png" alt="Logo Kelas">
+            <h2>Kelas 8G</h2>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="active">Beranda</a>
+            <a href="#students">Siswa</a>
+            <a href="#officers">Pengurus</a>
+            <a href="#schedules">Jadwal</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#contact">f1xa</a>
+        </div>
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header-section" id="home">
+            <div class="logo-container">
+                <div class="logo-border">
+                    <div class="logo">
+                        <img src="https://g.top4top.io/p_3508wz1eo1.png" alt="Logo Kelas">
+                    </div>
+                </div>
+            </div>
+            <h1 class="header-title">Maria Mediatrix</h1>
+            <p class="subtitle">Kelas 8G </p>
+            <div class="wali-kelas">
+                <i class="fas fa-chalkboard-teacher"></i> Wali Kelas: Pak Paulus
+            </div>
+        </header>
+
+        <!-- Students Section -->
+        <section class="section fade-in" id="students">
+            <h2 class="section-title"><i class="fas fa-user-graduate"></i> Daftar Siswa</h2>
+            <div class="students-grid">
+                <div class="student">Aldo</div>
+                <div class="student">Charlotte </div>
+                <div class="student">Oline</div>
+                <div class="student">Malvin</div>
+                <div class="student">Marvel</div>
+                <div class="student">pouffa</div>
+                <div class="student">Alicia</div>
+                <div class="student">Daffin</div>
+                <div class="student">Alan</div>
+                <div class="student">Andra</div>
+                <div class="student">Elsa</div>
+                <div class="student">Ardo</div>
+                <div class="student">Niko</div>
+                <div class="student">Amora</div>
+                <div class="student">Audrey</div>
+                <div class="student">Rafael</div>
+                <div class="student">Mimi</div>
+                <div class="student">Wisnu</div>
+                <div class="student">Meme</div>
+                <div class="student">Stefani</div>
+                <div class="student">Rayka</div>
+                <div class="student">Juan</div>
+                <div class="student">Bryan</div>
+                <div class="student">jovan</div>
+                <div class="student">Jose</div>
+                <div class="student">jovan kin</div>
+                <div class="student">kevin</div>
+                <div class="student">Kioko</div>
+                <div class="student">Devina</div>
+                <div class="student">Felice</div>
+                <div class="student">Ella</div>
+                <div class="student">Theo</div>
+            </div>
+        </section>
+
+        <!-- Officers Section -->
+        <section class="section fade-in" id="officers">
+            <div class="premium-badge">8G</div>
+            <h2 class="section-title"><i class="fas fa-users"></i> Penggurus kelas</h2>
+            <div class="officers">
+                <div class="officer">
+                    <h3><i class="fas fa-crown"></i> Ketua Kelas</h3>
+                    <p>Elsa</p>
+                </div>
+                <div class="officer">
+                    <h3><i class="fas fa-chess-queen"></i> Wakil Ketua</h3>
+                    <p>Wisnu</p>
+                </div>
+                <div class="officer">
+                    <h3><i class="fas fa-calculator"></i> Bendahara</h3>
+                    <p>Meme,juan</p>
+                </div>
+                <div class="officer">
+                    <h3><i class="fas fa-pen-fancy"></i> Sekretaris 1</h3>
+                    <p>Audrey</p>
+                </div>
+                <div class="officer">
+                    <h3><i class="fas fa-pen"></i> Sekretaris 2</h3>
+                    <p>Amora</p>
+                </div>
+                  </div>
+            </div>
+        </section>
+
+        <!-- Schedules Section -->
+        <section class="section fade-in" id="schedules">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Jadwal Kelas</h2>
+            <div class="schedules-container">
+                <div class="schedule-card">
+                    <div class="schedule-img">
+                        <img src="https://d.top4top.io/p_35094svrw0.jpg" alt="Jadwal Pelajaran">
+                    </div>
+                    <div class="schedule-info">
+                        
+                        <p><i class="fas fa-user-clock"></i> Jam Pelajaran: 06:50 - 14:45</p>
+                        <p><i class="fas fa-bell"></i> Jam Istirahat: 09:15 & 12:05</p>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-img">
+                        <img src="https://e.top4top.io/p_3509ms7y61.jpg" alt="Jadwal Ruangan">
+                    </div>
+                    <div class="schedule-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Ruang Kelas                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section fade-in" id="gallery">
+            <h2 class="section-title"><i class="fas fa-camera"></i> Galeri Kelas</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://b.top4top.io/p_35096skns2.jpg" alt="Kegiatan Kelas">
+                    <div class="gallery-overlay">
+                        <h3>Foto bersama</h3>
+                        
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://a.top4top.io/p_3509225bv1.jpg" alt="Presentasi">
+                    <div class="gallery-overlay">
+                        <h3>Foto bersama</h3>
+                     
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://l.top4top.io/p_35093a0yn0.jpg" alt="Eksperimen">
+                    <div class="gallery-overlay">
+                        <h3>Foto bersama</h3>
+                        
+                    </div>
+                </div>
+                <div>
+                </div>
+            </div>
+        </section>
+            </div>
+            <div class="copyright">
+            
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Navbar scroll animation
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 200) {
+                navbar.classList.add('scrolled');
+                
+                if (window.scrollY > 300) {
+                    navbar.classList.add('scrolled-solid');
+                } else {
+                    navbar.classList.remove('scrolled-solid');
+                }
+                
+                // Hide navbar on scroll down
+                if (window.scrollY > lastScrollY && window.scrollY > 300) {
+                    navbar.style.top = '-100px';
+                } else {
+                    navbar.style.top = '0';
+                }
+            } else {
+                navbar.classList.remove('scrolled');
+                navbar.classList.remove('scrolled-solid');
+            }
+            
+            lastScrollY = window.scrollY;
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+            const icon = mobileToggle.querySelector('i');
+            
+            if (navLinks.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('show')) {
+                        navLinks.classList.remove('show');
+                        const icon = mobileToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Set active nav link on scroll
+        const sections = document.querySelectorAll('section, header');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id') || '';
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            fadeInObserver.observe(element);
+        });
+
+        // Student hover effect enhancement
+        const students = document.querySelectorAll('.student');
+        students.forEach(student => {
+            student.addEventListener('mouseenter', () => {
+                student.style.transform = 'translateY(-8px)';
+            });
+            
+            student.addEventListener('mouseleave', () => {
+                student.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
